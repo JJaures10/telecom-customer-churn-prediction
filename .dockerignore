@@ -1,0 +1,14 @@
+.git
+.github
+**/__pycache__
+**/.DS_Store
+.ruff_cache
+.pytest_cache
+mlruns
+mlflow.db
+models
+logs
+notebooks
+reports
+tests
+*.egg-info
