@@ -1,6 +1,8 @@
 # ---- Build stage: install deps and train the model from the versioned data ----
 FROM python:3.12-slim AS builder
 WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*  # OpenMP runtime required by LightGBM
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 COPY pyproject.toml README.md ./
 COPY src ./src
@@ -13,6 +15,8 @@ RUN python -m churn.train --no-mlflow
 # ---- Runtime stage: small image, non-root user ----
 FROM python:3.12-slim
 WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*  # OpenMP runtime required by LightGBM
 ENV PYTHONUNBUFFERED=1 MODEL_DIR=/app/models PREDICTION_LOG_DIR=/app/logs
 COPY --from=builder /install /usr/local
 COPY --from=builder /app/models ./models
