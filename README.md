@@ -1,6 +1,7 @@
 # 📉 Churn Radar — Telecom customer churn prediction, from notebook to production
 
 [![CI](https://github.com/JJaures10/telecom-customer-churn-prediction/actions/workflows/ci.yml/badge.svg)](https://github.com/JJaures10/telecom-customer-churn-prediction/actions/workflows/ci.yml)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://churn-radar-jj.streamlit.app/)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)
 ![Docker](https://img.shields.io/badge/deploy-Docker-2496ED)
@@ -8,7 +9,7 @@
 
 **A telecom operator loses ~26% of its customers. This service tells the retention team _who_ is about to leave, _why_, and _what to offer_ — through an API and a web dashboard.**
 
-🔗 **Live demo:** _coming soon_ · 📘 **API docs:** `http://localhost:8000/docs` once running
+🔗 **[Live demo → churn-radar-jj.streamlit.app](https://churn-radar-jj.streamlit.app/)** _(free hosting: the app may take ~30 s to wake up)_ · 📘 **API docs:** `http://localhost:8000/docs` once running
 
 ![Demo — customer list](docs/images/demo_batch.png)
 
