@@ -2,13 +2,15 @@
 
 Two modes:
 - API_URL set  -> calls the FastAPI service (docker compose)
-- API_URL unset -> loads the model directly (Hugging Face Spaces, local demo)
+- API_URL unset -> loads the model directly (Streamlit Community Cloud, local demo).
+  If no trained model exists yet (fresh clone, cloud deploy), it is trained on first start.
 """
 
 from __future__ import annotations
 
 import json
 import os
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -19,6 +21,10 @@ API_URL = os.getenv("API_URL", "").rstrip("/")
 MODEL_DIR = Path(os.getenv("MODEL_DIR", ROOT / "models"))
 SAMPLE = ROOT / "data" / "sample_customers.csv"
 
+# Make `churn` importable without `pip install -e .` (Streamlit Community Cloud)
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
+
 st.set_page_config(page_title="Churn Radar", page_icon="📉", layout="wide")
 
 
@@ -27,6 +33,15 @@ st.set_page_config(page_title="Churn Radar", page_icon="📉", layout="wide")
 def _local_model():
     from churn.predict import ChurnModel
 
+    if not (MODEL_DIR / "model.joblib").exists():
+        from churn.train import load_config, train
+
+        with st.spinner("First start: training the model (≈30 s)…"):
+            cfg = load_config(ROOT / "configs" / "train.yaml")
+            cfg["data"]["raw_path"] = str(ROOT / cfg["data"]["raw_path"])
+            cfg["mlflow"]["enabled"] = False
+            cfg["output"] = {"model_dir": str(MODEL_DIR), "reports_dir": str(ROOT / "reports")}
+            train(cfg)
     return ChurnModel(MODEL_DIR)
 
 
